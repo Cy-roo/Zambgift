@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift Direct Promotion - Zambia</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+ margin:0;
+ background:#e8f5e9;
+ display:flex;
+ justify-content:center;
+}
+.app{
+ width:100%;
+ max-width:430px;
+ min-height:100vh;
+ background:#fff;
+ overflow:hidden;
+}
+.header{
+ position:relative;
+ overflow:hidden;
+ padding:23px 15px;
+ text-align:center;
+ color:white;
+ background:linear-gradient(120deg,
+ #198a00 0%,#198a00 62%,
+ #de2010 62%,#de2010 75%,
+ #000 75%,#000 87%,
+ #ef7d00 87%,#ef7d00 100%);
+}
+.header:after{
+ content:"";
+ position:absolute;
+ top:0;
+ left:-100%;
+ width:50%;
+ height:100%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+ animation:shine 4s infinite;
+}
+.header h1{
+ position:relative;
+ z-index:1;
+ margin:0;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 2px 5px rgba(0,0,0,.4);
+ animation:glow 2s ease-in-out infinite alternate;
+}
+.header small{
+ position:relative;
+ z-index:1;
+ display:block;
+ margin-top:7px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+@keyframes glow{
+ from{transform:scale(1);text-shadow:0 0 5px #fff}
+ to{transform:scale(1.04);text-shadow:0 0 15px #fff,0 0 25px #ef7d00}
+}
+@keyframes shine{
+ 0%{left:-100%}
+ 60%,100%{left:150%}
+}
+.page{display:none;padding:25px;text-align:center}
+.page.active{display:block}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border:1px solid #90caf9;
+ border-radius:10px;
+ font-size:16px;
+ background:#fff;
+}
+.btn{
+ width:100%;
+ padding:15px;
+ background:linear-gradient(120deg,#198a00,#126000);
+ color:#fff;
+ border:0;
+ border-radius:10px;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:15px;
+ box-shadow:0 4px 10px rgba(0,100,40,.18);
+}
+.btn:active{transform:scale(.98)}
+.prize{
+ font-size:30px;
+ color:#198a00;
+ font-weight:bold;
+ margin:20px 0;
+}
+label{
+ text-align:left;
+ display:block;
+ font-weight:bold;
+ margin-top:10px;
+ color:#174a30;
+}
+.adminBtn{
+ background:none;
+ border:0;
+ color:#198a00;
+ margin:15px;
+}
+#p1{
+ background:linear-gradient(180deg,#f1fff5,#fff);
+}
+#p1 h2{color:#087b3d}
+#p1 h3{color:#198a00}
+#p2{
+ background:linear-gradient(180deg,#f1fff5,#fff);
+}
+#p2 h2{color:#087b3d}
+#p2 .form-intro{color:#607d68;font-size:14px}
+#p2 .form-card{
+ background:#fff;
+ padding:18px;
+ border-radius:16px;
+ border:1px solid #c8e6c9;
+ box-shadow:0 5px 18px rgba(0,100,40,.10);
+}
+#p2 input:focus,#p2 select:focus{
+ outline:none;
+ border-color:#198a00;
+ box-shadow:0 0 0 2px rgba(25,138,0,.12);
+}
+#p3,#p4,#p5{background:#f8fff9}
+#p3 h2,#p4 h2,#p5 h2{color:#198a00}
+.lock-area{
+ margin-top:28px;
+ padding:12px;
+}
+.lockBtn{
+ border:0;
+ background:transparent;
+ font-size:23px;
+ padding:8px 15px;
+ cursor:pointer;
+ opacity:.65;
+}
+.lockBtn:active{transform:scale(.9)}
+.lockHint{
+ font-size:10px;
+ color:#9e9e9e;
+ margin:0;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="header">
+<h1>GIFT DIRECT</h1>
+<small>🇿🇲 PROMOTION &nbsp; • &nbsp; ZAMBIA</small>
+</div>
+
+<div class="page active" id="p1">
+<h2>Welcome to Gift Direct Promotion</h2>
+
+<p>Welcome to Gift Direct Promotion, a private, non-profit initiative intended to support people in need across Zambia. We invite individuals experiencing financial difficulties to submit applications for consideration.</p>
+
+<p>Submit your application, briefly explain your needs, and your application will be reviewed based on your circumstances and the availability of funds.</p>
+
+<h3>Application Requirements</h3>
+<p style="text-align:left">
+• Anyone in need may apply.<br><br>
+• Applicants must reside in Zambia.<br><br>
+• Only one application per person and WhatsApp number.
+</p>
+
+<button class="btn" onclick="show(2)">Next</button>
+
+<div class="lock-area">
+<button class="lockBtn" onclick="unlockAdmin()" aria-label="Admin access">🔒</button>
+<p class="lockHint"> </p>
+</div>
+</div>
+
+<div class="page" id="p2">
+<h2>📝 Application Form</h2>
+<p class="form-intro">Please provide your information accurately.</p>
+
+<div class="form-card">
+
+<label>Full Name</label>
+<input id="name" placeholder="Enter your full name">
+
+<label>Occupation</label>
+<select id="occupation">
+<option value="">Select your occupation</option>
+<option value="Farming">Farming</option>
+<option value="Business">Business</option>
+<option value="Government Employee">Government Employee</option>
+<option value="Private Company Employee">Private Company Employee</option>
+</select>
+
+<label>Monthly Income</label>
+<select id="monthlyIncome">
+<option value="">Select your income range</option>
+<option value="ZMW 500 - 999">K500 - K999</option>
+<option value="ZMW 1,000 - 1,999">K1,000 - K1,999</option>
+<option value="ZMW 2,000 - 3,999">K2,000 - K3,999</option>
+<option value="Over ZMW 4,000">Over K4,000</option>
+</select>
+
+<label>WhatsApp Number</label>
+<input id="whatsapp" type="tel" placeholder="Example: 260XXXXXXXXX">
+
+<label>Mobile Number for Receiving Assistance</label>
+<input id="halotel" type="tel" placeholder="Enter your mobile number">
+
+<button class="btn" onclick="registerUser()">Continue</button>
+</div>
+</div>
+
+<div class="page" id="p3">
+<h2>🎉 Application Received!</h2>
+<p>The amount displayed below is what you received after paying 20% of equivalence as registration fee.</p>
+<div class="prize" id="prizeText">K0</div>
+<p>This amount is guaranteed winning. Please pay for registration fee to claim confirmation as your application has been approved.</p>
+<button class="btn" onclick="show(4)">Continue</button>
+</div>
+
+<div class="page" id="p4">
+<h2>Application Reference Code</h2>
+<p>Use this code to enquire about your application status.Your code is the claiming evidence of your winnings</p>
+<div class="prize" id="claimCode"></div>
+<button class="btn" onclick="claimOnWhatsApp()">Contact Us on WhatsApp</button>
+<button class="btn" onclick="show(5)">Next</button>
+</div>
+
+<div class="page" id="p5">
+<h2>🎉 Thank You!</h2>
+<p>Your application has been submitted. Please wait for official confirmation. You can contact us through WhatsApp if you have any questions.</p>
+<button class="btn" onclick="claimOnWhatsApp()">Message Us on WhatsApp</button>
+</div>
+
+<div class="page" id="p6">
+<h2>Admin Panel</h2>
+<div id="loginBox">
+<input id="adminPass" type="password" placeholder="Admin password">
+<button class="btn" onclick="login()">Login</button>
+</div>
+
+<div id="settingsBox" style="display:none">
+<label>Admin WhatsApp Number</label>
+<input id="setWhatsapp">
+<label>Minimum Gift (ZMW - K)</label>
+<input id="setMin" type="number">
+<label>Maximum Gift (ZMW - K)</label>
+<input id="setMax" type="number">
+<button class="btn" onclick="saveSettings()">Save & Apply to All Users</button>
+</div>
+
+<button class="adminBtn" onclick="show(1)">Back</button>
+</div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ getFirestore,doc,getDoc,setDoc,addDoc,collection
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCTfZLvYRy2hMZy0CzwrSgDgDYWcpm_5aI",
+ authDomain: "gift-vouchers-33793.firebaseapp.com",
+ projectId: "gift-vouchers-33793",
+ storageBucket: "gift-vouchers-33793.firebasestorage.app",
+ messagingSenderId: "914718246854",
+ appId: "1:914718246854:web:b87cddc457965a3f6e94c7",
+ measurementId: "G-FQGY3K5V18"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let settings={whatsapp:"",min:500,max:4000};
+let user={},prize=0,code="";
+let lockClicks=0;
+let lockTimer;
+
+async function loadSettings(){
+ try{
+  const snap=await getDoc(doc(db,"settings","main"));
+  if(snap.exists()) settings=snap.data();
+ }catch(e){console.log(e);}
+}
+loadSettings();
+
+window.show=n=>{
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+};
+
+window.unlockAdmin=()=>{
+ lockClicks++;
+ clearTimeout(lockTimer);
+
+ if(lockClicks>=5){
+  lockClicks=0;
+  window.show(6);
+  return;
+ }
+
+ lockTimer=setTimeout(()=>{lockClicks=0;},3000);
+};
+
+window.registerUser=async()=>{
+ user.name=document.getElementById('name').value.trim();
+ user.occupation=document.getElementById('occupation').value;
+ user.monthlyIncome=document.getElementById('monthlyIncome').value;
+ user.whatsapp=document.getElementById('whatsapp').value.trim();
+ user.halotel=document.getElementById('halotel').value.trim();
+
+ if(!user.name||!user.occupation||!user.monthlyIncome||!user.whatsapp||!user.Halotel)
+  return alert("Please complete all fields.");
+
+ await loadSettings();
+
+ if(!Number.isFinite(Number(settings.min))||
+    !Number.isFinite(Number(settings.max))||
+    Number(settings.min)>Number(settings.max))
+  return alert("Application settings are currently unavailable.");
+
+ prize=Math.floor(Math.random()*(Number(settings.max)-Number(settings.min)+1))+Number(settings.min);
+ code="GIFT-"+Math.random().toString(36).substring(2,8).toUpperCase();
+
+ document.getElementById('prizeText').innerText="K"+prize.toLocaleString();
+ document.getElementById('claimCode').innerText=code;
+
+ try{
+  await addDoc(collection(db,"registrations"),{
+   ...user,prize,code,createdAt:new Date()
+  });
+ }catch(e){
+  console.log(e);
+  alert("Your application could not be saved. Please try again.");
+  return;
+ }
+
+ show(3);
+};
+
+window.claimOnWhatsApp=()=>{
+ if(!settings.whatsapp){
+  alert("The WhatsApp contact number has not been configured yet. Please try again later.");
+  return;
+ }
+ let msg=`Hello, I submitted an application. My reference code is ${code}. I understand that i need to pay for registration fee equals to 20% of my winning please show me how to pay so i claim my price. My name is ${user.name}.`;
+ window.open(
+  `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,
+  "_blank"
+ );
+};
+
+window.login=()=>{
+ if(document.getElementById('adminPass').value!=="Cyrus507.")
+  return alert("Wrong password");
+
+ document.getElementById('loginBox').style.display="none";
+ document.getElementById('settingsBox').style.display="block";
+ document.getElementById('setWhatsapp').value=settings.whatsapp;
+ document.getElementById('setMin').value=settings.min;
+ document.getElementById('setMax').value=settings.max;
+};
+
+window.saveSettings=async()=>{
+ settings={
+  whatsapp:document.getElementById('setWhatsapp').value.trim(),
+  min:parseInt(document.getElementById('setMin').value),
+  max:parseInt(document.getElementById('setMax').value)
+ };
+
+ if(!settings.whatsapp||!Number.isFinite(settings.min)||!Number.isFinite(settings.max)||settings.min>settings.max)
+  return alert("Please enter valid settings.");
+
+ try{
+  await setDoc(doc(db,"settings","main"),settings);
+  alert("Saved successfully.");
+  show(1);
+ }catch(e){
+  alert("Could not save settings. Please try again.");
+  console.log(e);
+ }
+};
+</script>
+</body>
+</html>
